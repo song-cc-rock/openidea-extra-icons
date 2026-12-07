@@ -34,12 +34,13 @@ python scripts/check_theme.py
 
 ```sh
 openidea-plugin check .
-openidea-plugin keygen /安全目录/song-cc-rock.key
-openidea-plugin pack . --key /安全目录/song-cc-rock.key --publisher song-cc-rock
-openidea-plugin check song-cc-rock.extra-icons-0.3.0.oiplugin
+openidea-plugin pack . --key /安全目录/song-cc-rock.key --publisher song-cc-rock --out ../song-cc-rock.extra-icons-0.3.0.oiplugin
+openidea-plugin check ../song-cc-rock.extra-icons-0.3.0.oiplugin
 ```
 
-发布者密钥只生成一次并妥善保存，不能提交到仓库。GitHub Actions 使用 OpenIDEA v0.1.58 官方工具检查源目录及打包结果。
+升级版本时沿用已登记的发布者密钥，**不要重新生成密钥，也不要提交或上传私钥**。以上示例中的密钥路径请换成本机路径。GitHub Actions 使用 OpenIDEA v0.1.58 官方工具检查源目录及打包结果，但不代替发布签名。
+
+把签名后的安装包上传到本仓库对应版本的 GitHub Release，并计算上传文件的 SHA-256（PowerShell 可用 `Get-FileHash -Algorithm SHA256 ../song-cc-rock.extra-icons-0.3.0.oiplugin`）。随后在 [OpenIDEA 社区插件登记仓库](https://github.com/l0ng-ai/openidea-plugins) 的 `plugins/song-cc-rock.extra-icons.toml` 追加新版本、安装包下载链接和哈希，保留旧版本条目。
 
 ## 更新图标资源
 

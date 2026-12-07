@@ -4033,6 +4033,9 @@
       "path": false
     }
   ],
+  "roleFolderNames": [
+    "folder-excluded"
+  ],
   "settings": [
     {
       "title": "图标",

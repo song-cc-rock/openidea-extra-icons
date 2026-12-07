@@ -12,6 +12,8 @@ definitions = theme["iconDefinitions"]
 patterns = theme["patterns"]
 assert manifest["id"] == "song-cc-rock.extra-icons"
 assert "wasm" not in manifest and not manifest.get("capabilities")
+assert manifest["engines"]["openidea"] == "^1.21"
+assert theme["roleFolderNames"] == ["folder-excluded"]
 assert theme["settings"][0]["items"][0]["default"] == 16
 assert len(patterns) == 387, "移植规则数量发生变化，请核实源快照及覆盖范围"
 assets = set()

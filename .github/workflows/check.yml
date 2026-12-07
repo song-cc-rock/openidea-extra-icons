@@ -17,8 +17,8 @@ jobs:
         run: python scripts/check_theme.py
       - name: 下载官方校验工具
         run: |
-          curl --fail --location --retry 3 https://github.com/l0ng-ai/openidea/releases/download/v0.1.40/openidea-plugin-linux-x86_64.gz -o /tmp/openidea-plugin.gz
-          echo '24ee120405fabe75b7404fbe57d39091385fd5a06361103a22596d87212e8fa0  /tmp/openidea-plugin.gz' | sha256sum --check
+          curl --fail --location --retry 3 https://github.com/l0ng-ai/openidea/releases/download/v0.1.58/openidea-plugin-linux-x86_64.gz -o /tmp/openidea-plugin.gz
+          echo '7704711a5a987826d83a5e98cd8799e801a37d0324142f4c2a8e05a2ae370d1e  /tmp/openidea-plugin.gz' | sha256sum --check
           gunzip -c /tmp/openidea-plugin.gz > /tmp/openidea-plugin
           chmod +x /tmp/openidea-plugin
       - name: 官方检查及打包

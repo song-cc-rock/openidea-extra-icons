@@ -10,7 +10,7 @@
 
 安装后在 **设置 › 插件 › Extra Icons** 中应用主题，也可在 **设置 › 外观与行为 › 外观 › 文件图标主题** 中选择。主题设置页可调整图标尺寸（默认 16 像素），也可通过「显示文件图标」和「显示文件夹图标」控制可见性，两项默认开启。这些选项按主题保存，应用设置后在使用相应主题时生效。
 
-**0.3.0 需要 OpenIDEA v0.1.58 或更新的兼容版本（插件 API 1.21）。** 旧版 OpenIDEA 请继续使用 [0.2.0](https://github.com/song-cc-rock/openidea-extra-icons/releases/tag/v0.2.0)（API 1.2 起）或 [0.1.0](https://github.com/song-cc-rock/openidea-extra-icons/releases/tag/v0.1.0)（API 1.0 起）。
+**0.4.0 需要 OpenIDEA v0.1.58 或更新的兼容版本（插件 API 1.21）。** 旧版 OpenIDEA 请继续使用 [0.2.0](https://github.com/song-cc-rock/openidea-extra-icons/releases/tag/v0.2.0)（API 1.2 起）或 [0.1.0](https://github.com/song-cc-rock/openidea-extra-icons/releases/tag/v0.1.0)（API 1.0 起）。
 
 排除目录现在也会尝试匹配文件夹名称规则，例如被标记为排除目录的 `node_modules` 会显示 Extra Icons 图标。默认显示文件夹图标时，没有匹配规则的排除目录会回退到宿主排除目录图标（`folder-excluded`）。关闭 Extra Icons 的文件夹图标后，源码根目录和模块仍使用宿主图标。插件只包含清单、映射和 SVG，**没有 WASM、激活程序或权限申请**。
 
@@ -34,13 +34,13 @@ python scripts/check_theme.py
 
 ```sh
 openidea-plugin check .
-openidea-plugin pack . --key /安全目录/song-cc-rock.key --publisher song-cc-rock --out ../song-cc-rock.extra-icons-0.3.0.oiplugin
-openidea-plugin check ../song-cc-rock.extra-icons-0.3.0.oiplugin
+openidea-plugin pack . --key /安全目录/song-cc-rock.key --publisher song-cc-rock --out ../song-cc-rock.extra-icons-0.4.0.oiplugin
+openidea-plugin check ../song-cc-rock.extra-icons-0.4.0.oiplugin
 ```
 
 升级版本时沿用已登记的发布者密钥，**不要重新生成密钥，也不要提交或上传私钥**。以上示例中的密钥路径请换成本机路径。GitHub Actions 使用 OpenIDEA v0.1.58 官方工具检查源目录及打包结果，但不代替发布签名。
 
-把签名后的安装包上传到本仓库对应版本的 GitHub Release，并计算上传文件的 SHA-256（PowerShell 可用 `Get-FileHash -Algorithm SHA256 ../song-cc-rock.extra-icons-0.3.0.oiplugin`）。随后在 [OpenIDEA 社区插件登记仓库](https://github.com/l0ng-ai/openidea-plugins) 的 `plugins/song-cc-rock.extra-icons.toml` 追加新版本、安装包下载链接和哈希，保留旧版本条目。
+把签名后的安装包上传到本仓库对应版本的 GitHub Release，并计算上传文件的 SHA-256（PowerShell 可用 `Get-FileHash -Algorithm SHA256 ../song-cc-rock.extra-icons-0.4.0.oiplugin`）。随后在 [OpenIDEA 社区插件登记仓库](https://github.com/l0ng-ai/openidea-plugins) 的 `plugins/song-cc-rock.extra-icons.toml` 追加新版本、安装包下载链接和哈希，保留旧版本条目。
 
 ## 更新图标资源
 

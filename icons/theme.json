@@ -1821,7 +1821,7 @@
       "path": true
     },
     {
-      "pattern": "(^|/)(\\.github/workflows/.*\\.yml)$",
+      "pattern": "(^|/)(\\.github/workflows/.*\\.ya?ml)$",
       "icon": "githubactions",
       "ignoreCase": true,
       "target": "file",
@@ -2360,7 +2360,7 @@
       "path": false
     },
     {
-      "pattern": "^(docker\\-compose)(\\.xml|\\.yml|\\.yaml|\\.properties|\\.json|\\.cfg|\\.conf|\\.ini|\\.txt)?$",
+      "pattern": "^(docker\\-compose)(\\.xml|\\.yml|\\.yaml|\\.properties|\\.json|\\.cfg|\\.conf|\\.ini|\\.txt)?$|^compose\\.ya?ml$",
       "icon": "dockercompose",
       "ignoreCase": true,
       "target": "file",

@@ -191,7 +191,11 @@ def main(source):
                 target.write_text("\n".join(line.rstrip() for line in text.splitlines()).rstrip() + "\n", encoding="utf-8", newline="\n")
                 copied.add(relative)
         definitions[ident] = definition
+        if ident == "githubactions":
+            calls["regex"][0] = calls["regex"][0].removesuffix(r"\.yml") + r"\.ya?ml"
         pattern, path = pattern_for(calls)
+        if ident == "dockercompose":
+            pattern += r"|^compose\.ya?ml$"
         patterns.append({"pattern": pattern, "icon": ident, "ignoreCase": True,
                          "target": "folder" if kind == "ofDir" else "file", "path": path})
     theme = {"iconDefinitions": definitions, "fileNames": {}, "fileExtensions": {}, "patterns": patterns,

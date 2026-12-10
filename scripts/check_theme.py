@@ -47,13 +47,23 @@ def resolve(path, target="file"):
     return None
 
 
-for path, target, expected in [
+samples = [
     ("app/Dockerfile", "file", "docker"),
     ("app/docker-compose.yml", "file", "dockercompose"),
+    ("app/compose.yml", "file", "dockercompose"),
+    ("app/COMPOSE.YAML", "file", "dockercompose"),
+    ("app/compose.json", "file", None),
+    ("app/xcompose.yml", "file", None),
     ("app/.GITIGNORE", "file", "git"),
     ("app/package.json", "file", "packagejson"),
     ("app/build.gradle.kts", "file", "gradle_kotlin"),
     ("app/.github/workflows/check.yml", "file", "githubactions"),
+    (".github/workflows/check.yaml", "file", "githubactions"),
+    ("app/.GITHUB/WORKFLOWS/check.YAML", "file", "githubactions"),
+    ("app/plain.yaml", "file", None),
+    ("app/.github/check.yaml", "file", None),
+    ("app/x.github/workflows/check.yaml", "file", None),
+    ("app/.github/workflows-extra/check.yaml", "file", None),
     ("app/.github/dependabot.yml", "file", "dependabot_github"),
     ("app/node_modules", "folder", "dir_node_modules"),
     ("app/.github", "folder", "dir_github"),
@@ -64,7 +74,8 @@ for path, target, expected in [
     ("app/definitions/nested/blueprint.json", "file", None),
     ("app/definitions/nested/data_types.json", "file", None),
     ("app/tosca-metadata/nested/tosca.meta", "file", None),
-]:
+]
+for path, target, expected in samples:
     assert resolve(path, target) == expected, (path, resolve(path, target), expected)
 assert "dark" in definitions["githubactions"]
-print(f"通过：{len(patterns)} 条映射、{len(assets)} 个 SVG、16 个匹配/回退样例。")
+print(f"通过：{len(patterns)} 条映射、{len(assets)} 个 SVG、{len(samples)} 个匹配/回退样例。")

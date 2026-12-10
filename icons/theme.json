@@ -4044,6 +4044,16 @@
           "option": "iconSize",
           "label": "图标大小",
           "default": 16
+        },
+        {
+          "option": "hideFiles",
+          "invert": true,
+          "label": "显示文件图标"
+        },
+        {
+          "option": "hideFolders",
+          "invert": true,
+          "label": "显示文件夹图标"
         }
       ]
     }

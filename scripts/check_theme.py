@@ -14,7 +14,11 @@ assert manifest["id"] == "song-cc-rock.extra-icons"
 assert "wasm" not in manifest and not manifest.get("capabilities")
 assert manifest["engines"]["openidea"] == "^1.21"
 assert theme["roleFolderNames"] == ["folder-excluded"]
-assert theme["settings"][0]["items"][0]["default"] == 16
+assert theme["settings"] == [{"title": "图标", "items": [
+    {"option": "iconSize", "label": "图标大小", "default": 16},
+    {"option": "hideFiles", "invert": True, "label": "显示文件图标"},
+    {"option": "hideFolders", "invert": True, "label": "显示文件夹图标"},
+]}]
 assert len(patterns) == 387, "移植规则数量发生变化，请核实源快照及覆盖范围"
 assets = set()
 for ident, variants in definitions.items():
@@ -92,4 +96,4 @@ samples = [
 for path, target, expected in samples:
     assert resolve(path, target) == expected, (path, resolve(path, target), expected)
 assert "dark" in definitions["githubactions"]
-print(f"通过：{len(patterns)} 条映射、{len(assets)} 个 SVG、{len(samples)} 个匹配/回退样例。")
+print(f"通过：{len(patterns)} 条映射、{len(assets)} 个 SVG、{len(samples)} 个匹配/回退样例和主题设置契约。")

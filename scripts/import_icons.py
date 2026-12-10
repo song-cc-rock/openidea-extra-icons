@@ -204,7 +204,11 @@ def main(source):
                          "target": "folder" if kind == "ofDir" else "file", "path": path})
     theme = {"iconDefinitions": definitions, "fileNames": {}, "fileExtensions": {}, "patterns": patterns,
              "roleFolderNames": ["folder-excluded"],
-             "settings": [{"title": "图标", "items": [{"option": "iconSize", "label": "图标大小", "default": 16}]}]}
+             "settings": [{"title": "图标", "items": [
+                 {"option": "iconSize", "label": "图标大小", "default": 16},
+                 {"option": "hideFiles", "invert": True, "label": "显示文件图标"},
+                 {"option": "hideFolders", "invert": True, "label": "显示文件夹图标"},
+             ]}]}
     theme_path.write_text(json.dumps(theme, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     # 此目录由本脚本生成；只清理旧主题中曾引用、现在已不引用的 SVG。
     for relative in previous_resources - copied:

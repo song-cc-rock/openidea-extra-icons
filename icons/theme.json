@@ -2976,7 +2976,7 @@
       "path": false
     },
     {
-      "pattern": "^(pnpm\\-lock\\.yaml)$",
+      "pattern": "^(pnpm\\-lock\\.yaml|pnpm\\-workspace\\.yaml)$",
       "icon": "pnpmlock",
       "ignoreCase": true,
       "target": "file",
@@ -3312,7 +3312,7 @@
       "path": false
     },
     {
-      "pattern": "^(vitest\\.config\\.ts)$",
+      "pattern": "^(vitest\\.config\\.ts|vitest\\.config\\.mts|vitest\\.config\\.cts|vitest\\.config\\.js|vitest\\.config\\.mjs|vitest\\.config\\.cjs)$",
       "icon": "vitest",
       "ignoreCase": true,
       "target": "file",

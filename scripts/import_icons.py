@@ -193,6 +193,10 @@ def main(source):
         definitions[ident] = definition
         if ident == "githubactions":
             calls["regex"][0] = calls["regex"][0].removesuffix(r"\.yml") + r"\.ya?ml"
+        elif ident == "pnpmlock":
+            calls["eq"].append("pnpm-workspace.yaml")
+        elif ident == "vitest":
+            calls["eq"].extend(f"vitest.config.{ext}" for ext in ("mts", "cts", "js", "mjs", "cjs"))
         pattern, path = pattern_for(calls)
         if ident == "dockercompose":
             pattern += r"|^compose\.ya?ml$"

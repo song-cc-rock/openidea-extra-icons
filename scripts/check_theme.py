@@ -1,4 +1,4 @@
-"""检查图标资源和代表性规则，运行方式：python scripts/check_theme.py。"""
+"""检查发布说明、图标资源和代表性规则，运行方式：python scripts/check_theme.py。"""
 import json
 from pathlib import Path
 import re
@@ -7,6 +7,18 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 manifest = tomllib.loads((ROOT / "plugin.toml").read_text(encoding="utf-8"))
+notes = manifest.get("change-notes-file")
+assert isinstance(notes, str) and notes.strip(), "清单缺少 change-notes-file"
+notes_path = Path(notes)
+notes_target = (ROOT / notes_path).resolve()
+assert (
+    not notes_path.is_absolute()
+    and notes_target.is_relative_to(ROOT)
+    and notes_path.suffix.lower() in {".md", ".markdown"}
+), f"change-notes-file 必须指向包内 Markdown 文件：{notes}"
+assert notes_target.is_file(), f"change-notes-file 指向的文件不存在：{notes}"
+assert notes_target.read_text(encoding="utf-8").strip(), f"change-notes-file 指向的文件为空：{notes}"
+
 theme = json.loads((ROOT / manifest["contributes"]["iconThemes"][0]["path"]).read_text(encoding="utf-8"))
 definitions = theme["iconDefinitions"]
 patterns = theme["patterns"]
@@ -101,4 +113,4 @@ samples = [
 for path, target, expected in samples:
     assert resolve(path, target) == expected, (path, resolve(path, target), expected)
 assert "dark" in definitions["githubactions"]
-print(f"通过：{len(patterns)} 条映射、{len(assets)} 个 SVG、{len(samples)} 个匹配/回退样例和主题设置契约。")
+print(f"通过：发布说明、{len(patterns)} 条映射、{len(assets)} 个 SVG、{len(samples)} 个匹配/回退样例和主题设置契约。")

@@ -12,7 +12,7 @@
 
 **0.3.0 需要 OpenIDEA v0.1.58 或更新的兼容版本（插件 API 1.21）。** 旧版 OpenIDEA 请继续使用 [0.2.0](https://github.com/song-cc-rock/openidea-extra-icons/releases/tag/v0.2.0)（API 1.2 起）或 [0.1.0](https://github.com/song-cc-rock/openidea-extra-icons/releases/tag/v0.1.0)（API 1.0 起）。
 
-排除目录现在也会尝试匹配文件夹名称规则，例如被标记为排除目录的 `node_modules` 会显示 Extra Icons 图标。没有匹配规则的排除目录会回退到普通文件夹图标。关闭 Extra Icons 的文件夹图标后，源码根目录和模块仍使用宿主图标。插件只包含清单、映射和 SVG，**没有 WASM、激活程序或权限申请**。
+排除目录现在也会尝试匹配文件夹名称规则，例如被标记为排除目录的 `node_modules` 会显示 Extra Icons 图标。默认显示文件夹图标时，没有匹配规则的排除目录会回退到宿主排除目录图标（`folder-excluded`）。关闭 Extra Icons 的文件夹图标后，源码根目录和模块仍使用宿主图标。插件只包含清单、映射和 SVG，**没有 WASM、激活程序或权限申请**。
 
 ## 移植范围
 

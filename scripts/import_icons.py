@@ -192,7 +192,7 @@ def main(source):
                 copied.add(relative)
         definitions[ident] = definition
         if ident == "githubactions":
-            calls["regex"][0] = calls["regex"][0].removesuffix(r"\.yml") + r"\.ya?ml"
+            calls["regex"][0] = calls["regex"][0].removesuffix(r".*\.yml") + r"(.*\.yml|[^/]+\.yaml)"
         elif ident == "pnpmlock":
             calls["eq"].append("pnpm-workspace.yaml")
         elif ident == "vitest":

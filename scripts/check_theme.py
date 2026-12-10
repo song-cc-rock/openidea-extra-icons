@@ -42,6 +42,7 @@ assert assets == {str(path.relative_to(ROOT)).replace("\\", "/") for path in (RO
 
 
 def resolve(path, target="file"):
+    path = path.replace("\\", "/")
     for item in patterns:
         if item["target"] != target:
             continue
@@ -78,6 +79,10 @@ samples = [
     ("app/.github/workflows/check.yml", "file", "githubactions"),
     (".github/workflows/check.yaml", "file", "githubactions"),
     ("app/.GITHUB/WORKFLOWS/check.YAML", "file", "githubactions"),
+    (r"C:\work\app\.github\workflows\fixtures\legacy.yml", "file", "githubactions"),
+    (r"C:\work\app\.github\workflows\fixtures\example.yaml", "file", None),
+    ("app/.github/workflows/fixtures/docker-compose.yaml", "file", "dockercompose"),
+    ("app/.github/workflows/fixtures/pnpm-workspace.yaml", "file", "pnpmlock"),
     ("app/plain.yaml", "file", None),
     ("app/.github/check.yaml", "file", None),
     ("app/x.github/workflows/check.yaml", "file", None),

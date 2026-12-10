@@ -1821,7 +1821,7 @@
       "path": true
     },
     {
-      "pattern": "(^|/)(\\.github/workflows/.*\\.ya?ml)$",
+      "pattern": "(^|/)(\\.github/workflows/(.*\\.yml|[^/]+\\.yaml))$",
       "icon": "githubactions",
       "ignoreCase": true,
       "target": "file",

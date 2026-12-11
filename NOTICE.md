@@ -7,15 +7,14 @@
 - [快照中的 MIT 许可证](https://github.com/sksar/intellij-extra-icons/blob/db74001c49d45832f4caefe5cf96ac29079c797f/LICENSE.txt)。版权年份中的 `3192` 为上游原文，按原样保留。
 - 使用该历史快照，不包含当前 JetBrains 市场版本的闭源代码、收费功能或资源。此适配插件与原作者及 JetBrains 无隶属关系。
 
-文件和文件夹图标保留上游 SVG 图形、16×16 尺寸、颜色、版权注释及暗色变体；有新 UI 变体时采用新 UI 版本。
+图标保留上游 SVG 图形、16×16 尺寸、颜色、版权注释及暗色变体；有新 UI 变体时采用新 UI 版本。
 为符合 OpenIDEA SVG 白名单，将 `7zip`、`codefresh`、`crowdin`、`gitpod`、`msproject-2019` 的样式表转换为元素内联样式。
 `cache2k.svg` 中的四个 marker 箭头按原端点和缩放展开为普通路径，并在文件内标明修改；
 `crowdin`、`deb`（含暗色）、`lighttpd` 的 `overflow` 及 `mockk` 的 `word-spacing` 属性等价迁入内联样式。
 HTTP 文件使用上游 `http_alt.svg` 代替默认 PNG 图标。
 Docker、Docker Compose 默认 SVG 超过宿主单文件 64 KiB 限制，分别使用上游 `docker_alt.svg`、`dockercompose_alt.svg`；
 Docker Ignore 使用含暗色变体的 `dockerignore_alt2.svg`、`dockerignore_alt2_dark.svg`。
-
-插件标题图标 `icon.svg` 根据 [Icons8](https://icons8.com/) 的 [Class Dojo 图标](https://icons8.com/icon/gneoY7Y6v3Sw/class-dojo) 100×100 PNG 描摹为 SVG，属第三方素材，适用独立的[素材使用条款](https://icons.docs.icons8.com/)。
+没有使用插件商标图标。
 
 ## Extra Icons：MIT
 
